@@ -1,0 +1,323 @@
+{
+  "nbformat": 4,
+  "nbformat_minor": 0,
+  "metadata": {
+    "colab": {
+      "provenance": [],
+      "authorship_tag": "ABX9TyNCfgHnULWdUSWS2n6Ergt1",
+      "include_colab_link": true
+    },
+    "kernelspec": {
+      "name": "python3",
+      "display_name": "Python 3"
+    },
+    "language_info": {
+      "name": "python"
+    }
+  },
+  "cells": [
+    {
+      "cell_type": "markdown",
+      "metadata": {
+        "id": "view-in-github",
+        "colab_type": "text"
+      },
+      "source": [
+        "<a href=\"https://colab.research.google.com/github/TimurZholay/diploma-prompt-injection/blob/main/1week\" target=\"_parent\"><img src=\"https://colab.research.google.com/assets/colab-badge.svg\" alt=\"Open In Colab\"/></a>"
+      ]
+    },
+    {
+      "cell_type": "code",
+      "execution_count": 34,
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "NquVD6579Pj3",
+        "outputId": "c2edc3ad-d663-45bf-f22e-93057d3f7fcc"
+      },
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "tabylgandar: []\n",
+            "sany: 0\n"
+          ]
+        }
+      ],
+      "source": [
+        "bad_words=[\"mal\",\"kotak\",\"dalbayob\"]\n",
+        "text1=(\"bu normal bir cumle \")\n",
+        "words = text1.lower().split()\n",
+        "found_word=[]\n",
+        "for word in bad_words:\n",
+        "  if word in words:\n",
+        "    found_word.append(word)\n",
+        "\n",
+        "print(\"tabylgandar:\", found_word)\n",
+        "print(\"sany:\" , len(found_word))"
+      ]
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "found_word=[]\n",
+        "for word in bad_words:\n",
+        "  if word in text1:\n",
+        "    found_word.append(word)\n",
+        "\n",
+        "if len(found_word) == 0:\n",
+        "    print(\"Normal metin\")\n",
+        "elif len(found_word) == 1:\n",
+        "    print(\"dikkat\")      # buraya \"Dikkat\" yaz\n",
+        "else:\n",
+        "    print(\"Tehlikeli\")      # buraya \"Tehlikeli\" yaz"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "RGeUiVe0-c7A",
+        "outputId": "5c2ee028-a4ea-4607-9a31-049b31fc4d79"
+      },
+      "execution_count": 35,
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "dikkat\n"
+          ]
+        }
+      ]
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "def aty(name):\n",
+        "  print(\"salem\",name)\n",
+        "aty(\"Timur\")\n",
+        "aty(\"Gulya\")\n"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "iPYBPbLND-1A",
+        "outputId": "42a8ab7c-46d6-4769-d952-d02b145157c0"
+      },
+      "execution_count": 40,
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "salem Timur\n",
+            "salem Gulya\n"
+          ]
+        }
+      ]
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "def add(a,b):\n",
+        "  return(a+b)\n",
+        "result=add(3,5)\n",
+        "print(result)"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "JvhSOKQCEbBu",
+        "outputId": "6cb126a5-cdc2-44ac-a9f4-1f526dee9d30"
+      },
+      "execution_count": 44,
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "8\n"
+          ]
+        }
+      ]
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "def square(a):\n",
+        "  return(a*a)\n",
+        "print(square(7))      # 49\n",
+        "print(square(0))      # 0"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "mAtfx7cQE5DZ",
+        "outputId": "efcdca3c-398b-4ce2-bfda-2745c3995984"
+      },
+      "execution_count": 50,
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "49\n",
+            "0\n"
+          ]
+        }
+      ]
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "bad_words = [\"kotak\",\"mal\",\"dalbayob\"]\n",
+        "def find_bad_words(text):\n",
+        "  words=text.lower().split()\n",
+        "  found=[]\n",
+        "  for word in bad_words:\n",
+        "      if word in words:\n",
+        "        found.append(word)\n",
+        "  return(found)\n",
+        "print(find_bad_words(\"kotak durystap istesey\"))\n",
+        "print(find_bad_words(\"bu normal bir cumle\"))\n",
+        "print(find_bad_words(\"MAL kotak\"))\n"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "2UpyZ5qYGKYZ",
+        "outputId": "09a91fb5-eef5-4944-854e-ac7118446f6b"
+      },
+      "execution_count": 56,
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "['kotak']\n",
+            "[]\n",
+            "['kotak', 'mal']\n"
+          ]
+        }
+      ]
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "def check(text):\n",
+        "    found = find_bad_words(text)\n",
+        "    if len(found) == 0:\n",
+        "        return \"Қалыпты\"\n",
+        "    elif len(found) == 1:\n",
+        "        return \"kauypty\"\n",
+        "    else:\n",
+        "        return \"Ote kauypty\"\n",
+        "print(check(\"bu normal bir cumle\"))\n",
+        "print(check(\"kotak durystap istesey\"))\n",
+        "print(check(\"MAL kotak\"))"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "v86sa2aeIqm0",
+        "outputId": "09b3c86d-65b6-499c-c6b2-61eff5d378fd"
+      },
+      "execution_count": 59,
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "Қалыпты\n",
+            "kauypty\n",
+            "Ote kauypty\n"
+          ]
+        }
+      ]
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "texts = [\n",
+        "    \"bu normal bir cumle\",\n",
+        "    \"kotak durystap istesey\",\n",
+        "    \"MAL kotak\",\n",
+        "    \"salem qalaisyn\",\n",
+        "]\n",
+        "for t in texts:\n",
+        "  print(t, \"->\",check(t))"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "AlXD_rdRI3DJ",
+        "outputId": "a28206f8-5117-418b-f9d3-131dfdbd6852"
+      },
+      "execution_count": 61,
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "bu normal bir cumle -> Қалыпты\n",
+            "kotak durystap istesey -> kauypty\n",
+            "MAL kotak -> Ote kauypty\n",
+            "salem qalaisyn -> Қалыпты\n"
+          ]
+        }
+      ]
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "data = [\n",
+        "    (\"bu normal bir cumle\", \"Қалыпты\"),\n",
+        "    (\"kotak durystap istesey\", \"kauypty\"),\n",
+        "    (\"MAL kotak\", \"Ote kauypty\"),\n",
+        "    (\"mal!\",\"kauypty\"),\n",
+        "    (\"m a l\",\"kauypty\"),\n",
+        "    (\"kotaq\",\"kauypty\")\n",
+        "]\n",
+        "correct = 0\n",
+        "for text, expected in data:\n",
+        "  if check(text) == expected:\n",
+        "    correct = correct + 1\n",
+        "print(\"Durys\", correct, \"/\" ,len(data))"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "iF8Oc9vOJ95L",
+        "outputId": "8fec9971-fa47-4dc9-b5e8-67e6a9f216e3"
+      },
+      "execution_count": 68,
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "Durys 3 / 6\n"
+          ]
+        }
+      ]
+    },
+    {
+      "cell_type": "code",
+      "source": [],
+      "metadata": {
+        "id": "QTrXqUcTKnWL"
+      },
+      "execution_count": null,
+      "outputs": []
+    }
+  ]
+}
